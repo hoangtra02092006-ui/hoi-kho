@@ -49,7 +49,7 @@ def cai():
 
 def ket_noi():
     if not CAU_HINH.exists():
-        dung('Chưa cài đặt. Người dùng chạy lệnh cai trước (xem HUONG-DAN.md).')
+        dung('Chưa cài đặt. Người dùng chạy lệnh cai trước (xem README.md).')
     try:
         d = json.loads(CAU_HINH.read_text(encoding='utf-8'))
         c = psycopg.connect(dbname='dwh_tai_cau_truc', port=5432, connect_timeout=10, application_name='hoi_kho', **d)
