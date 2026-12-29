@@ -63,16 +63,13 @@ Máy nhớ luôn, lần sau không phải nhập lại, kể cả khi tắt máy
 
 ## Bước 6. Báo cho AI biết có kho
 1. Vẫn trong cửa sổ đó, gõ `notepad CLAUDE.md`. Harness dùng file khác, ví dụ `AGENTS.md`, thì thay tên. Máy hỏi có tạo file mới không thì chọn **Yes**.
-2. Kéo xuống cuối file, dán thêm mục này. Không xoá gì có sẵn:
-   ````markdown
-   ## Hỏi số liệu công ty
-   Khi cần số liệu công ty (doanh thu, công nợ, tồn kho, mua hàng, sản xuất, ngân sách, nhân sự), đọc `kho-du-lieu/HUONG-DAN-AI.md` trước rồi làm theo. Không đoán số, không lấy số từ file cũ.
-   ```powershell
-   py kho-du-lieu/hoi_kho.py thu                          # thử kết nối, xem giờ của số liệu
-   py kho-du-lieu/hoi_kho.py kho-du-lieu/nhap/<ten>.sql   # chạy một câu SQL, chỉ đọc
+2. Kéo xuống cuối file, xuống dòng mới, dán thêm đoạn này. Không xoá gì có sẵn:
    ```
-   Lệnh `cai` (nhập mật khẩu) do người dùng tự chạy.
-   ````
+   ## Hỏi số liệu công ty
+   Khi cần số liệu công ty (doanh thu, công nợ, tồn kho, mua hàng,
+   sản xuất, ngân sách, nhân sự), đọc `kho-du-lieu/HUONG-DAN-AI.md`
+   trước rồi làm theo. Không đoán số, không lấy số từ file cũ.
+   ```
 3. Bấm **Ctrl+S**, đóng Notepad.
 
 ## Bước 7. Hỏi thử
@@ -105,4 +102,4 @@ Chỉ cần Tailscale đang **Connected**, mở harness và hỏi.
 **Lấy bản mới:** xoá thư mục `kho-du-lieu`, làm lại bước 4. Không phải nhập lại mật khẩu.
 **Gỡ hẳn:** xoá thư mục `kho-du-lieu`, mục đã thêm ở bước 6, và thư mục `.kho_du_lieu` trong thư mục người dùng (nơi lưu mật khẩu).
 
-**Máy Mac:** mở Terminal, gõ `cd ` rồi kéo thư mục harness vào cửa sổ và nhấn Enter. Mọi chỗ `py` thay bằng `python3`, kể cả trong mục ở bước 6. Ở bước 4, bấm **Code → Download ZIP** trên trang này, giải nén vào harness, đổi tên thành `kho-du-lieu`, rồi chạy `python3 -m pip install "psycopg[binary]"`.
+**Máy Mac:** mở Terminal, gõ `cd ` rồi kéo thư mục harness vào cửa sổ và nhấn Enter. Mọi chỗ `py` thay bằng `python3`. Ở bước 4, bấm **Code → Download ZIP** trên trang này, giải nén vào harness, đổi tên thành `kho-du-lieu`, rồi chạy `python3 -m pip install "psycopg[binary]"`.
