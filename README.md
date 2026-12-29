@@ -1,6 +1,6 @@
 # Nối harness của bạn vào kho dữ liệu công ty
 
-Thêm một thư mục `kho-du-lieu` vào harness đang dùng. Sau đó hỏi số liệu ngay trong harness đó. Các file sẵn có của bạn **không bị thay đổi**, trừ một dòng bạn tự thêm ở bước 3.
+Thêm một thư mục `kho-du-lieu` vào harness đang dùng. Sau đó hỏi số liệu ngay trong harness đó. Các file sẵn có của bạn **không bị thay đổi**, trừ một mục bạn tự thêm ở bước 3.
 
 | File | Để làm gì |
 |---|---|
@@ -32,11 +32,16 @@ Nhập địa chỉ máy chủ, tài khoản, mật khẩu (gõ mật khẩu kh�
 
 Thông tin này lưu ở `.kho_du_lieu/cau_hinh.json` trong thư mục người dùng của máy, nằm ngoài harness. Đừng gửi file đó cho ai.
 
-**Bước 3. Báo cho AI biết.** Mở file dặn AI của harness (`CLAUDE.md`, `AGENTS.md` hoặc file tương đương), thêm dòng này vào cuối:
+**Bước 3. Báo cho AI biết.** Mở file dặn AI của harness (`CLAUDE.md`, `AGENTS.md` hoặc file tương đương), thêm mục này vào cuối. Chưa có file nào thì tạo `CLAUDE.md` chỉ gồm mục này.
+````markdown
+## Hỏi số liệu công ty
+Khi cần số liệu công ty (doanh thu, công nợ, tồn kho, mua hàng, sản xuất, ngân sách, nhân sự), đọc `kho-du-lieu/HUONG-DAN-AI.md` trước rồi làm theo. Không đoán số, không lấy số từ file cũ.
+```powershell
+py kho-du-lieu/hoi_kho.py thu                          # thử kết nối, xem giờ của số liệu
+py kho-du-lieu/hoi_kho.py kho-du-lieu/nhap/<ten>.sql   # chạy một câu SQL, chỉ đọc
 ```
-Khi cần số liệu công ty, đọc kho-du-lieu/HUONG-DAN-AI.md và làm theo trước khi trả lời.
-```
-Chưa có file nào thì tạo `CLAUDE.md` chỉ gồm dòng trên.
+Lệnh `cai` (nhập mật khẩu) do người dùng tự chạy.
+````
 
 **Bước 4. Thử.** Mở AI trong harness như mọi ngày, hỏi: "Dữ liệu kho cập nhật tới lúc nào?"
 
@@ -53,9 +58,9 @@ Chưa có file nào thì tạo `CLAUDE.md` chỉ gồm dòng trên.
 | Sai tài khoản hoặc mật khẩu | Làm lại bước 2 |
 | Chưa cài thư viện | Dán lại dòng cuối của bước 1 |
 | `py` is not recognized | Cài Python, rồi mở PowerShell mới |
-| AI không biết tới kho | Xem lại dòng ở bước 3, rồi mở lại AI |
+| AI không biết tới kho | Xem lại mục ở bước 3, rồi mở lại AI |
 
 **Cập nhật bản mới:** xoá thư mục `kho-du-lieu` rồi làm lại bước 1. Không phải nhập lại mật khẩu.
-**Gỡ:** xoá thư mục `kho-du-lieu`, dòng ở bước 3, và thư mục `.kho_du_lieu` trong thư mục người dùng.
+**Gỡ:** xoá thư mục `kho-du-lieu`, mục đã thêm ở bước 3, và thư mục `.kho_du_lieu` trong thư mục người dùng.
 
-**Máy Mac:** dùng Terminal, gõ `python3` thay cho `py`. Ở bước 1, bấm **Code → Download ZIP** trên trang này, giải nén vào harness, đổi tên thư mục thành `kho-du-lieu`, rồi chạy `python3 -m pip install "psycopg[binary]"`.
+**Máy Mac:** dùng Terminal, gõ `python3` thay cho `py`, kể cả trong mục ở bước 3. Ở bước 1, bấm **Code → Download ZIP** trên trang này, giải nén vào harness, đổi tên thư mục thành `kho-du-lieu`, rồi chạy `python3 -m pip install "psycopg[binary]"`.
